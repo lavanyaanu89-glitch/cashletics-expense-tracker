@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASHLETICS</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body onload="goHome()">
+
+<h1 class="title">💰 CASHLETICS</h1>
+
+<!-- HOME -->
+<div class="container" id="home">
+    <div class="card" onclick="showSection('enter')">💰 Enter Expenses</div>
+    <div class="card" onclick="showSection('track')">📊 Track Expenses</div>
+</div>
+
+<!-- ENTER -->
+<div class="container hidden" id="enter">
+    <h2>Add Expense</h2>
+
+    <input type="number" id="amount" placeholder="Enter Amount ₹">
+
+    <input type="date" id="date">
+
+    <div class="categories">
+        <div onclick="selectCategory(this,'Shopping')">🛍️ Shopping</div>
+        <div onclick="selectCategory(this,'Travel')">🧳 Travel</div>
+        <div onclick="selectCategory(this,'Food')">🍛 Food</div>
+        <div onclick="selectCategory(this,'Medical')">🏥 Medical</div>
+        <div onclick="selectCategory(this,'Others')">💵 Others</div>
+    </div>
+
+    <button class="primary" onclick="saveExpense()">Save Expense</button>
+    <button class="secondary" onclick="goHome()">Back</button>
+</div>
+
+<!-- TRACK -->
+<div class="container hidden" id="track">
+    <h2>Your Expenses</h2>
+
+    <div class="filters">
+        <button onclick="filterExpenses('All')">All</button>
+        <button onclick="filterExpenses('Shopping')">Shopping</button>
+        <button onclick="filterExpenses('Travel')">Travel</button>
+        <button onclick="filterExpenses('Food')">Food</button>
+        <button onclick="filterExpenses('Medical')">Medical</button>
+        <button onclick="filterExpenses('Others')">Others</button>
+    </div>
+
+    <input type="date" id="filterDate">
+    <button onclick="filterByDate()">Filter by Date</button>
+
+    <div id="total">Total: ₹0</div>
+
+    <div id="expenseList"></div>
+
+    <button class="secondary" onclick="goHome()">Back</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
